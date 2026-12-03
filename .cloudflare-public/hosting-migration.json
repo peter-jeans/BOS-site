@@ -16,8 +16,8 @@
   ],
   "pinned_files": {
     ".cloudflare-public/release-readiness.json": "8c2ba7d110391e33e8c89b0b198ec0a3ba3ad1bfd9184a10df8e9ddb91a9e82a",
-    ".cloudflare-public/marketplace-source-manifest.json": "20e2ac18b0693e30abe668f5eaee8ba66ef1c80ccbbe25ff9989ed82baddc614",
-    ".cloudflare-public/assets-manifest.json": "dee9a5d920726a7e90e9f484373fc2adf4aa75ad4760c39aaf05c445e1f5b126",
+    ".cloudflare-public/marketplace-source-manifest.json": "ab0f974921419c175f865db2daa76c97809490b0804cc7482b76dcadb215e0e6",
+    ".cloudflare-public/assets-manifest.json": "3ecde1ae7982dda1f2682d9c6647e31c24ac00d62a0e82dedf05d70315b4a13c",
     ".cloudflare-public/asset-routing.txt": "a1d8dddd72c71933662e65f4604cd741d4a3f388951207193c01ad1015dd6692",
     ".cloudflare-public/build.mjs": "52f93b42be69f9f8896cde891b8bf2308a3916cdf44e8ba321a51f259c540636",
     ".cloudflare-public/release-check.mjs": "daef0692c106479cceaef361f6732e8174ee398fc6cbfa870be796fed6b833f3",
@@ -27,6 +27,6 @@
     ".cloudflare-public/package-lock.json": "e93ab991f100f9d1edecd747fc5d6f87aa35348446589d2b724e6ebf8e7a2a18",
     "data/host-compatibility.json": "0f1cefbaf5d9d8d9257c55dded55078952dd8157b07062d6105ed623f424fc53",
     ".nojekyll": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-    ".cloudflare-public/hosting-input-isolation.json": "6c0575b2e0763adea619c76794a0fdca8165bdd6da4e003f0174393a029fc834"
+    ".cloudflare-public/hosting-input-isolation.json": "255561299402f6e3f00fdd5be7449ae436092f46187da8ee87b18ae90686cdff"
   }
 }

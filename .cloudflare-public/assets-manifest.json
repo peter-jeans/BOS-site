@@ -1818,8 +1818,8 @@
       "bytes": 23
     },
     "setup.html": {
-      "bytes": 59621,
-      "sha256": "056085069cec0db2e3bd36c5492b926f81963e2af48b45e5c618ddd693efae38"
+      "sha256": "1d1d910c0b888ba22491b2adc3973fc31f22a9e2179a5f9d316780fc63aac692",
+      "bytes": 59722
     },
     "site.webmanifest": {
       "sha256": "40bbca4da2b883df7ec6c08804e0a78a1cbcb18cef07c1a73d9eee4523606c53",
