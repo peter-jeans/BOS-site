@@ -123,10 +123,19 @@ function selectBase44GovernedAppOnboardingAction(input = {}) {
   const baseline = evaluatePublicProjectBaseline({ ...input.baseline_evidence, project_ref: input.app_ref });
   const baselineAction = (stage, id, options) => ({ ...action(input, stage, id, options), baseline });
   if (!baseline.ready_for_governance_plan) {
+    const questions = {
+      purpose: "What should this app help someone do?",
+      users: "Who will use it?",
+      workflows: "What should a person do first, and what happens next?",
+      acceptance_criteria: "What should they see or be able to do when it works?",
+    };
+    const question = questions[baseline.material_gaps.find(gap => Object.hasOwn(questions, gap))];
     return {
       ...action(input, "PROJECT_BASELINE_READBACK_AND_ACCEPTANCE", "reconcile_public_project_baseline", {
         category: "project_spec",
-        reason: "Read the existing project baseline and ask only the returned material gaps. Exact project-bound acceptance and current provider readback are required before governance planning or a ready claim.",
+        reason: "Read the app's existing spec and owner decisions first. Draft who does what, how the app responds and an example showing success. "
+          + (question ? "If still unclear, ask only this question: " + question + " " : "Reuse accepted answers and check any missing evidence. ")
+          + "Show changes for review. Exact project-bound acceptance and current provider readback are required before governance planning or a ready claim.",
       }),
       status: "BASELINE_EVIDENCE_REQUIRED",
       baseline,

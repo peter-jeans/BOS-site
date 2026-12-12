@@ -2,17 +2,17 @@
   "schema": "BOS_PUBLIC_MARKETPLACE_SOURCE_MANIFEST_V1",
   "publication_status": "OWNER_APPROVED_SELF_SERVICE_BETA",
   "repository": "https://github.com/peter-jeans/BOS-site",
-  "version": "0.2.4+recording.20261203",
+  "version": "0.2.5+spec.20261212",
   "publication_commit": null,
-  "bundle_public_manifest_sha256": "69577dafe9fad6863c9bbd518294600fea3636164feea2824f2ecabe7bed6f7f",
+  "bundle_public_manifest_sha256": "065318428cb7648ad28b9f5c0e3b1add510fdd98babd06e698bad163971642c1",
   "files": {
     ".agents/plugins/marketplace.json": {
-      "sha256": "f97f3f5d7abf7c4d738773dcd1404450997265886bcd25ca96ead513acbb18b2",
-      "bytes": 449
+      "sha256": "10d0ea085bc75b908c69388dfafaeb98a34f8a44af35f2fcf08c7d5f34eb74bd",
+      "bytes": 444
     },
     ".claude-plugin/marketplace.json": {
-      "sha256": "1d68f5d8f02e0e8bb87a36403667af5a03ddb04609865c5c7fbb3c00e4ea9674",
-      "bytes": 705
+      "sha256": "fe7ff131ad03f41e7a1f1154c8f162332eae5100e212e80f5ee4d9967bc9e327",
+      "bytes": 690
     },
     "public-plugin-candidates/0.1.20-rc.7+codex.20261021/.agents/plugins/marketplace.json": {
       "sha256": "0957c181065a0000183e47e0b9c4ed2da78a141073890ee38f16b2cbcc5e8da2",
@@ -5279,7 +5279,7 @@
       "bytes": 221588
     }
   },
-  "source_inventory_reviewed_at": "2026-10-22",
+  "source_inventory_reviewed_at": "2026-12-12",
   "candidate_hosting": "SOURCE_ONLY_NOT_WEB_ASSETS_NO_INSTALL_APPROVAL",
   "hosting_source_inventory_basis": {
     "github_main": "ac4254e7530f1ac4a174e27f321a69abe2736c32",

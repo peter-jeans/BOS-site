@@ -1,6 +1,6 @@
 {
   "schema": "BOS_CLOUDBOS_PUBLIC_BASE44_WORKSPACE_REFERENCE_V1",
-  "version": "1.43.39",
+  "version": "1.43.43",
   "authority": "PUBLIC_GUIDANCE_ONLY",
   "grants_mutation_authority": false,
   "plan_transport_and_recovery": [
@@ -397,6 +397,7 @@
     "no_governance_health_gate_for_preference": true
   },
   "project_recording": {
+    "owner_spec": "Before new or changed app behaviour, read documents/PROJECT_SPEC.md, pending drafts and owner decisions. Reuse accepted requirements. Draft who uses it, what they do, how the app responds, an example proving success and what stays out. Ask one missing question at a time in plain language. Show the proposed change and its check. Keep the decision reference and previous accepted copy. Use the existing approved UPDATE and reopen the saved spec before implementing that change. Recording a choice alone cannot accept the spec. Setup, connection checks and eligible small repairs keep their own routes.",
     "scope": "APP_OWNED_CONTINUITY_NOT_AUTHORITY",
     "behavioral_source": "LDP record_decision: stable ID, accepted summary, source, original date, idempotent retry and conflict rejection",
     "installed_instructions": "base44/functions/bosAppSnapshot/PROJECT_RECORDING.md",

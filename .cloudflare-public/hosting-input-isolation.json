@@ -6,15 +6,15 @@
       "bytes": 12540
     },
     "companions/base44/contracts/base44-workspace-reference.json": {
-      "sha256": "642bd597b0c8a2b052819e29866f0c8b4e72cfd32f5821044a34a50db4729d7c",
-      "bytes": 73311
+      "sha256": "bb3f192b3468cb180b04a51c5b2949ddd4ab3c33c1b674e912fef881b35f96bd",
+      "bytes": 73934
     },
     "companions/base44/contracts/base44-workspace-skill.json": {
-      "sha256": "95c02b8e6b68e1045f7ceef569aa0cd7c87e2712cd0178f98bccabe03c229d73",
-      "bytes": 14706
+      "sha256": "306d431028db3710b766a3dc9b760c76e08dce4c8257747e745413aa29c66f12",
+      "bytes": 14735
     },
     "companions/base44/manifest.json": {
-      "sha256": "483d0c9afc971edb7a1c0cb898c7dce31914a9554d42f243bad1aed8c27956c6",
+      "sha256": "8eb7df9c94cf267a361f0d29dbf48e67fead96cf59c91e59560dea4bbd5f707a",
       "bytes": 5106
     },
     "companions/base44/scripts/base44-app-governance-profile.mjs": {
@@ -318,8 +318,132 @@
       "bytes": 85
     },
     "setup.html": {
-      "sha256": "1d1d910c0b888ba22491b2adc3973fc31f22a9e2179a5f9d316780fc63aac692",
-      "bytes": 59722
+      "sha256": "4772e296aed332339109bf8618dbd4efbde9e3c20487b21ab2e32b3b15851fbd",
+      "bytes": 60373
+    },
+    "companions/base44/scripts/base44-governed-app-onboarding.mjs": {
+      "sha256": "d0394f8927b4cfbf9fdb2e62f5c32372a0d2ce97fad4a376bad13326f618584e",
+      "bytes": 20487
+    },
+    "companions/base44/scripts/project-baseline.mjs": {
+      "sha256": "ca8556ba40908105d88b2650ea9b852292b7bb38e5e9d3964f1bc614816f86fe",
+      "bytes": 7998
+    },
+    "companions/base44/versions/1.43.43/components/BosBuilderActivation.css": {
+      "sha256": "2a57c4a59905f480e7008e0c1c3fd6bf3e9bf6d18693db3b4cfb6a63f81980d4",
+      "bytes": 1045
+    },
+    "companions/base44/versions/1.43.43/components/BosBuilderActivation.jsx": {
+      "sha256": "ad90a05027dddb0bb16c6ed1776f6f20730f5f3fc9899766c634bb6c96e85a2c",
+      "bytes": 1466
+    },
+    "companions/base44/versions/1.43.43/components/builder-activation.mjs": {
+      "sha256": "d49cd6cfb7ae4f7d683224a3cb48751f5ddb63484bfa5a8fef2669a68369cf52",
+      "bytes": 1078
+    },
+    "companions/base44/versions/1.43.43/contracts/base44-app-governance-profiles.json": {
+      "sha256": "50f6b5fedd265985069ed4e316a8c8b188ffbb9227ed95f1afb05c7b4edb60e5",
+      "bytes": 5230
+    },
+    "companions/base44/versions/1.43.43/contracts/base44-governed-app-onboarding.json": {
+      "sha256": "d628f4a54192fd1e45d121ba9a8e351b154ea1f9330727f501ed40b5cd76f6e8",
+      "bytes": 16657
+    },
+    "companions/base44/versions/1.43.43/contracts/base44-plan-readback.json": {
+      "sha256": "2eae0be4b135b566d5e44d48ea61b20fa11e230f60d3cccdd2aa9f2cc08c48ce",
+      "bytes": 3104
+    },
+    "companions/base44/versions/1.43.43/contracts/base44-session-memory-activation.json": {
+      "sha256": "5fba66ff507e590d642809649792539292f05356cfaaaeb212291aebf4dc9242",
+      "bytes": 12540
+    },
+    "companions/base44/versions/1.43.43/contracts/base44-workspace-reference.json": {
+      "sha256": "bb3f192b3468cb180b04a51c5b2949ddd4ab3c33c1b674e912fef881b35f96bd",
+      "bytes": 73934
+    },
+    "companions/base44/versions/1.43.43/contracts/base44-workspace-skill.json": {
+      "sha256": "306d431028db3710b766a3dc9b760c76e08dce4c8257747e745413aa29c66f12",
+      "bytes": 14735
+    },
+    "companions/base44/versions/1.43.43/contracts/bos-app-page.json": {
+      "sha256": "fec0b049f3e7bca2033bab29085143e6fb94ec1e424fc323577d2b768b2a98e9",
+      "bytes": 820
+    },
+    "companions/base44/versions/1.43.43/manifest.json": {
+      "sha256": "8eb7df9c94cf267a361f0d29dbf48e67fead96cf59c91e59560dea4bbd5f707a",
+      "bytes": 5106
+    },
+    "companions/base44/versions/1.43.43/scripts/approval-lifecycle.mjs": {
+      "sha256": "b8b285f69ce8c5aa5722623e4e30220c9655d8d48891bfe301343971e8f33e32",
+      "bytes": 1404
+    },
+    "companions/base44/versions/1.43.43/scripts/base44-app-governance-profile.mjs": {
+      "sha256": "21cc0a12c4cd1cc80c3c10bc14730fae5b9521877d7ea3a7d803e6325f3168ae",
+      "bytes": 84079
+    },
+    "companions/base44/versions/1.43.43/scripts/base44-build-discipline.cjs": {
+      "sha256": "9c0a6289424ac42f597514a9f8419a7549073c5d20970d7915af9413f567af50",
+      "bytes": 82174
+    },
+    "companions/base44/versions/1.43.43/scripts/base44-build-discipline.mjs": {
+      "sha256": "f1eece22ab692bd868dd8427b047905c04ca91e293b574f16c0d091b224437d9",
+      "bytes": 37448
+    },
+    "companions/base44/versions/1.43.43/scripts/base44-governed-app-onboarding.mjs": {
+      "sha256": "d0394f8927b4cfbf9fdb2e62f5c32372a0d2ce97fad4a376bad13326f618584e",
+      "bytes": 20487
+    },
+    "companions/base44/versions/1.43.43/scripts/base44-plan-readback.cjs": {
+      "sha256": "631a7d1c3be264c3d559c9fe8e7feb3061f3ae75ed475b7a4a8c07b1bdb3c0da",
+      "bytes": 104221
+    },
+    "companions/base44/versions/1.43.43/scripts/base44-plan-readback.mjs": {
+      "sha256": "f46dd5fb4eca3b699c5e2da6c0b27238bb3b9d15b23c8c408021d57658126d61",
+      "bytes": 6821
+    },
+    "companions/base44/versions/1.43.43/scripts/base44-session-memory-activation.mjs": {
+      "sha256": "ca2c6d35e73f723b0c19ae3c8f16b7552bd7198d75524a6d993c64ec387b9369",
+      "bytes": 17435
+    },
+    "companions/base44/versions/1.43.43/scripts/base44-update-request.cjs": {
+      "sha256": "2fe6dc94b28220d16d95ced2bb6f7b26c4ff0b4941ecb5ba6fc7cc1a48d23c52",
+      "bytes": 23629
+    },
+    "companions/base44/versions/1.43.43/scripts/base44-update-request.mjs": {
+      "sha256": "de35c9fb788ac712ae9c1c9440ead03dba1be8204fcba9368ee0661762ef4cb7",
+      "bytes": 23324
+    },
+    "companions/base44/versions/1.43.43/scripts/bos-page-readback.mjs": {
+      "sha256": "28f235062fc12695faa5b34c6dda2a412c3a04a6b6384ff255490e673e2084d3",
+      "bytes": 1627
+    },
+    "companions/base44/versions/1.43.43/scripts/generated_ai_execution_footer.cjs": {
+      "sha256": "7812ec68d63e06f73089dae341113a9e36fc029dc603731163b00c3e5c134e91",
+      "bytes": 20712
+    },
+    "companions/base44/versions/1.43.43/scripts/generated_ai_execution_footer.mjs": {
+      "sha256": "6185a0e8cf618eb5deb6267f04f01aeea00b322cf7916ea04c6c5164ae433908",
+      "bytes": 20611
+    },
+    "companions/base44/versions/1.43.43/scripts/generated_provisional_maturation_policy.js": {
+      "sha256": "656401d7230ab96bd1ce692bedf1ecbc898157803fc72bca235ff32d1406cb96",
+      "bytes": 11850
+    },
+    "companions/base44/versions/1.43.43/scripts/project-baseline.mjs": {
+      "sha256": "ca8556ba40908105d88b2650ea9b852292b7bb38e5e9d3964f1bc614816f86fe",
+      "bytes": 7998
+    },
+    "companions/base44/versions/1.43.43/scripts/provisional_maturation.js": {
+      "sha256": "13997586e3633da8e781324ae12d5691ffdc7e395f60623f94449bec394cb9ff",
+      "bytes": 11901
+    },
+    "companions/base44/versions/1.43.43/scripts/speaker_activity_state_model.js": {
+      "sha256": "279554d8e35cc07af8f3c15f84fb745dcaf98153a0168d62273bb3e34198ae89",
+      "bytes": 3564
+    },
+    "companions/base44/versions/1.43.43/templates/base44-status-surface.json": {
+      "sha256": "dc705fbb2a0b64e58095cd820486caef6e18da59449b79cf750e17c19ae06588",
+      "bytes": 221588
     }
   }
 }

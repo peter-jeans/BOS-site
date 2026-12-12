@@ -9,6 +9,33 @@ const canonical = (value) => Array.isArray(value) ? `[${value.map(canonical).joi
 export const publicBaselineHash = (value) => createHash("sha256").update(canonical(value)).digest("hex");
 const text = (value) => typeof value === "string" && value.trim().length > 0 && value.length <= 1000 && !TEXT.test(value) && !/[\u0000-\u001f]/.test(value);
 const list = (value, allowEmpty = false) => Array.isArray(value) && (allowEmpty || value.length > 0) && value.length <= 24 && value.every(text);
+// A setup placeholder may describe maturity, but cannot describe intended behaviour.
+const meaningful = value => text(value) && !/^(?:to be decided|to be determined|tbd|unknown|new idea,? nothing built yet)[.!]?$/i.test(value.trim());
+
+// Local preview only. Never return app content through the compact Cloud check.
+export function draftOwnerSpec(baseline, change = null) {
+  const rows = ["# How the app should work (draft)", ""];
+  for (const [field, title] of [["purpose", "Purpose"], ["users", "Who uses it"],
+    ["workflows", "What people do"], ["acceptance_criteria", "How to tell it worked"],
+    ["exclusions", "What stays out"]]) {
+    const value = baseline?.[field];
+    const values = value == null ? [] : field === "purpose" ? [value] : value;
+    if (!list(values, true)) throw Error("SPEC_DRAFT_FIELD_INVALID");
+    rows.push("## " + title, ...values.filter(meaningful).map(item => "- " + item));
+    if (!values.some(meaningful)) rows.push("To be confirmed");
+    rows.push("");
+  }
+  if (change !== null) {
+    if (typeof change.decision_id !== "string" || !ID.test(change.decision_id)
+        || !meaningful(change.behaviour) || !meaningful(change.check)
+        || typeof change.prior_sha256 !== "string" || !HASH.test(change.prior_sha256))
+      throw Error("SPEC_AMENDMENT_EVIDENCE_REQUIRED");
+    rows.push("## Proposed change", change.behaviour, "How to check it: " + change.check,
+      "Owner decision: " + change.decision_id, "Based on: " + change.prior_sha256, "");
+  }
+  const markdown = rows.join("\n");
+  return {status:"DRAFT_FOR_REVIEW", markdown, sha256:createHash("sha256").update(markdown).digest("hex")};
+}
 
 // This helper evaluates host readback. It does not authenticate callers, grant
 // entitlement, intercept editor writes, execute scans or send source anywhere.
@@ -38,8 +65,11 @@ export function evaluatePublicProjectBaseline(input = {}) {
   }
   const allowed = new Set(["purpose", "users", "workflows", "acceptance_criteria", "maturity", "development_host", "execution", "exclusions", "active_intention"]);
   if (Object.keys(baseline).some((key) => !allowed.has(key))) gaps.push("baseline_field_not_allowlisted");
-  for (const field of ["purpose", "maturity", "development_host", "active_intention"]) if (!text(baseline[field])) gaps.push(field);
-  for (const field of ["users", "workflows", "acceptance_criteria"]) if (!list(baseline[field])) gaps.push(field);
+  if (!meaningful(baseline.purpose)) gaps.push("purpose");
+  for (const field of ["maturity", "development_host", "active_intention"]) if (!text(baseline[field])) gaps.push(field);
+  for (const field of ["users", "workflows", "acceptance_criteria"]) {
+    if (!list(baseline[field]) || !baseline[field].some(meaningful)) gaps.push(field);
+  }
   if (!list(baseline.exclusions, true)) gaps.push("exclusions");
   const execution = baseline.execution;
   if (!execution || typeof execution !== "object" || Array.isArray(execution)) gaps.push("execution");
@@ -63,7 +93,11 @@ export function evaluatePublicProjectBaseline(input = {}) {
   result.current_baseline_sha256 = publicBaselineHash(baseline);
   if (typeof input.project_ref !== "string" || !ID.test(input.project_ref) || input.approval_project_ref !== input.project_ref) gaps.push("exact_project_approval_required");
   if (typeof input.current_revision !== "string" || !ID.test(input.current_revision) || input.readback_revision !== input.current_revision) gaps.push("current_provider_readback_required");
-  if (input.owner_accepted !== true) gaps.push("owner_baseline_acceptance_required");
+  if (input.owner_accepted !== true) {
+    // This is the host's local review, never a replacement for the full baseline hash.
+    if (!gaps.length) result.owner_review = draftOwnerSpec(baseline);
+    gaps.push("owner_baseline_acceptance_required");
+  }
   if (!HASH.test(input.accepted_baseline_sha256 ?? "")) gaps.push("accepted_baseline_hash_missing");
   else if (input.accepted_baseline_sha256 !== result.current_baseline_sha256) gaps.push("accepted_baseline_hash_drift");
   if (input.requested_intention !== undefined && input.requested_intention !== baseline.active_intention) gaps.push("active_intention_conflict");
