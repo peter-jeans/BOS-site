@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
-import { PUBLIC_BUILD_DISCIPLINE_V1 } from "./base44-build-discipline.mjs";
+import { PUBLIC_BUILD_DISCIPLINE_V1, PRE_SMALL_FIX_DISCIPLINE } from "./base44-build-discipline.mjs";
 import { isDurablePlan, planIsCurrent, validPlanWindow } from "./approval-lifecycle.mjs";
+import { MIGRATION_TYPE, reconstructInstallationMigration } from "./base44-installation-migration.mjs";
 import profileContract from "../contracts/base44-app-governance-profiles.json" with { type: "json" };
 
 const PROFILE_SCHEMA = "BOS_CLOUDBOS_PUBLIC_BASE44_APP_GOVERNANCE_PLAN_V1";
@@ -113,7 +114,13 @@ function controlVersions(control) {
     activated(PRE_CONTINUITY_BUILD, PUBLIC_GUIDANCE_ACTIVATION_V2),
     activated(PUBLIC_BUILD_DISCIPLINE_V1, PUBLIC_OWNER_CONTROL_V1 + PUBLIC_GUIDANCE_ACTIVATION_V2),
     activated(PUBLIC_BUILD_DISCIPLINE_V1, PUBLIC_OWNER_CONTROL_V1 + PUBLIC_GUIDANCE_ACTIVATION_V2) + PUBLIC_RESPONSE_CONTINUITY_V1,
-    reconcileResponsePlacement(activated(PUBLIC_BUILD_DISCIPLINE_V1, PUBLIC_OWNER_CONTROL_V1 + PUBLIC_GUIDANCE_ACTIVATION_V2)) + PUBLIC_RESPONSE_CONTINUITY_V2];
+    reconcileResponsePlacement(activated(PUBLIC_BUILD_DISCIPLINE_V1, PUBLIC_OWNER_CONTROL_V1 + PUBLIC_GUIDANCE_ACTIVATION_V2)) + PUBLIC_RESPONSE_CONTINUITY_V2,
+    // Historical exact byte variants. Never select these for a new update.
+    control + PRE_SMALL_FIX_DISCIPLINE,
+    activated(PRE_SMALL_FIX_DISCIPLINE, PUBLIC_GUIDANCE_ACTIVATION_V2),
+    activated(PRE_SMALL_FIX_DISCIPLINE, PUBLIC_OWNER_CONTROL_V1 + PUBLIC_GUIDANCE_ACTIVATION_V2),
+    activated(PRE_SMALL_FIX_DISCIPLINE, PUBLIC_OWNER_CONTROL_V1 + PUBLIC_GUIDANCE_ACTIVATION_V2) + PUBLIC_RESPONSE_CONTINUITY_V1,
+    reconcileResponsePlacement(activated(PRE_SMALL_FIX_DISCIPLINE, PUBLIC_OWNER_CONTROL_V1 + PUBLIC_GUIDANCE_ACTIVATION_V2)) + PUBLIC_RESPONSE_CONTINUITY_V2];
 }
 
 function fail(code, message = code) {
@@ -293,7 +300,7 @@ function forwardUpdate(input, profileId, profileVersion, historicalControlIndex 
     if (priorIndex < 0 && prior["documents/AICONTROL.md"] !== legacy) fail("BASE44_PROFILE_ROUTING_PRIOR_UNRECOGNIZED");
     const targetIndex = { PUBLIC_ROUTING_V1: 0, PUBLIC_BUILD_DISCIPLINE_V1: 2, PUBLIC_GUIDANCE_ACTIVATION_V2: 3, PUBLIC_OWNER_CONTROL_V1: 10, PUBLIC_RESPONSE_CONTINUITY_V1: 11, PUBLIC_RESPONSE_CONTINUITY_V2: 12 }[input.aicontrol_revision];
     // Compatibility variants have the same policy level as their historical slot.
-    const priorLevel = [0, 1, 2, 3, 2, 3, 2, 3, 2, 3, 10, 11, 12][priorIndex] ?? -1;
+    const priorLevel = [0, 1, 2, 3, 2, 3, 2, 3, 2, 3, 10, 11, 12, 2, 3, 10, 11, 12][priorIndex] ?? -1;
     if (priorLevel > targetIndex) fail("BASE44_PROFILE_CONTROL_DOWNGRADE_BLOCKED");
     // Only the internal exact-history validator supplies a historical index.
     // Normal UPDATE always emits the current variant at the requested level.
@@ -470,7 +477,9 @@ export function validateBase44AppGovernanceProfilePlan(plan) {
     if (item.proposed_content !== null && (sha256(item.proposed_content) !== item.proposed_sha256 || Buffer.byteLength(item.proposed_content) !== item.proposed_bytes)) fail("BASE44_PROFILE_PLAN_TAMPERED");
     if (item.expected_prior_sha256 !== null && !HASH.test(item.expected_prior_sha256)) fail("BASE44_PROFILE_PLAN_INVALID");
   }
-  if (plan.requested_operation === "UPDATE") {
+  if (plan.requested_operation === "UPDATE" && plan.update_mode?.type === MIGRATION_TYPE) {
+    if (canonical(reconstructInstallationMigration(plan)) !== canonical(plan.artifacts)) fail("BASE44_INSTALLATION_MIGRATION_RECONSTRUCTION_MISMATCH");
+  } else if (plan.requested_operation === "UPDATE") {
     if (plan.update_mode?.type !== "FORWARD_SAME_PROFILE_BASELINE_UPDATE" || plan.resume_mode || plan.repair_mode) fail("BASE44_PROFILE_UPDATE_MODE_INVALID");
     const prior = plan.update_mode.prior_artifacts;
     const manifestPath = "governance/GOVERNANCE_MANIFEST.json";
@@ -485,8 +494,11 @@ export function validateBase44AppGovernanceProfilePlan(plan) {
       // Preserve already-approved plans across prompt releases. Match the whole
       // historical reconstruction, not a caller-supplied claim or just its hash.
       const revision = plan.update_mode.requested_changes.aicontrol_revision;
-      const historical = revision === "PUBLIC_BUILD_DISCIPLINE_V1" ? [1, 4, 6, 8]
-        : revision === "PUBLIC_GUIDANCE_ACTIVATION_V2" ? [5, 7, 9] : [];
+      const historical = revision === "PUBLIC_BUILD_DISCIPLINE_V1" ? [1, 4, 6, 8, 13]
+        : revision === "PUBLIC_GUIDANCE_ACTIVATION_V2" ? [5, 7, 9, 14]
+        : revision === "PUBLIC_OWNER_CONTROL_V1" ? [15]
+        : revision === "PUBLIC_RESPONSE_CONTINUITY_V1" ? [16]
+        : revision === "PUBLIC_RESPONSE_CONTINUITY_V2" ? [17] : [];
       const matches = historical.some(index => {
         try {
           return canonical(forwardUpdate(rebuildInput, plan.profile_id,

@@ -1,7 +1,9 @@
 import fs from "node:fs";
 import { evaluateBosPageReadback } from "./bos-page-readback.mjs";
 import { createHash } from "node:crypto";
-import { evaluatePublicProjectBaseline } from "./project-baseline.mjs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { evaluatePublicProjectBaseline, publicBaselineHash } from "./project-baseline.mjs";
 
 const contractUrl = new URL("../contracts/base44-governed-app-onboarding.json", import.meta.url);
 const RESULT_SCHEMA = "BOS_CLOUDBOS_PUBLIC_BASE44_GOVERNED_APP_ONBOARDING_DECISION_V1";
@@ -19,6 +21,150 @@ function fail(code) {
 
 export function loadBase44GovernedAppOnboardingContract() {
   return JSON.parse(fs.readFileSync(contractUrl, "utf8"));
+}
+
+// Request assembly only. The native host supplies fresh read-only observations;
+// the normal authenticated MCP route still owns discovery, plans and approval.
+// No app files, seed, active binding, credentials or new persistence are needed.
+export async function prepareBase44InitialBindingRequest(input = {}, provider = {}) {
+  if (input.connection_route !== "PUBLIC") fail("BASE44_INITIAL_BINDING_PUBLIC_ROUTE_REQUIRED");
+  if (!["UNBOUND", "DISCOVERY_ONLY"].includes(input.project_governance_state)) fail("BASE44_INITIAL_BINDING_RECONCILE_EXISTING_STATE");
+  for (const key of ["project_id", "project_binding_id", "app_ref"]) {
+    if (!ID.test(input[key] ?? "")) fail("BASE44_INITIAL_BINDING_IDENTITY_REQUIRED");
+  }
+  const evidence = input.baseline_evidence;
+  if (evidence?.project_ref !== input.app_ref) fail("BASE44_INITIAL_BINDING_BASELINE_APP_MISMATCH");
+  const baseline = evaluatePublicProjectBaseline(evidence);
+  if (!baseline.ready_for_governance_plan) fail("BASE44_INITIAL_BINDING_ACCEPTED_BASELINE_REQUIRED");
+  const discovery = input.discovery_input;
+  if (discovery?.project_ref !== input.app_ref || discovery.host !== "base44_build_ai"
+    || discovery.base44_app_identity_verified !== true || discovery.project_write_capability !== true
+    || discovery.source_authority !== "BASE44_APP_OWNER" || discovery.deployment_authority !== "OWNER_CONTROLLED") {
+    fail("BASE44_INITIAL_BINDING_DISCOVERY_REQUIRED");
+  }
+  if (typeof provider.readState !== "function" || typeof provider.read !== "function") fail("BASE44_INITIAL_BINDING_NATIVE_READBACK_REQUIRED");
+  // Copy accepted facts before asynchronous reads so a caller cannot change the
+  // baseline between validation, preservation mapping and request hashing.
+  const accepted = structuredClone(evidence.baseline);
+  const acceptedRevision = evidence.current_revision;
+  const projectId = input.project_id;
+  const bindingId = input.project_binding_id;
+  const appRef = input.app_ref;
+  const discoveryInput = structuredClone(discovery);
+  const contract = JSON.parse(fs.readFileSync(new URL("../contracts/base44-app-governance-profiles.json", import.meta.url), "utf8"));
+  const profileId = input.profile_id ?? loadBase44GovernedAppOnboardingContract().default_app_profile;
+  if (!["LEAN_MEMORY_CORE", "LEAN_CORE_WITH_BUILD_GATES"].includes(profileId)) fail("BASE44_ONBOARDING_PROFILE_INVALID");
+  const allowedTriggers = contract.conditional_artifact.required_when_any;
+  const observe = async () => {
+    const state = structuredClone(await provider.readState());
+    if (!state || appRef !== `base44:${state.app_id}`) fail("BASE44_INITIAL_BINDING_PROVIDER_APP_MISMATCH");
+    if (!/^[a-f0-9]{40}$/.test(state.revision ?? "") || state.revision !== acceptedRevision
+      || state.clean !== true) fail("BASE44_INITIAL_BINDING_FRESH_CLEAN_REVISION_REQUIRED");
+    if (typeof state.app_name !== "string" || !state.app_name.trim() || state.app_name.length > 120
+      || /[\u0000-\u001f]/.test(state.app_name)) fail("BASE44_INITIAL_BINDING_APP_NAME_REQUIRED");
+    if (!Array.isArray(state.security_triggers) || state.security_triggers.length > allowedTriggers.length
+      || state.security_triggers.some((trigger) => !allowedTriggers.includes(trigger))) fail("BASE44_INITIAL_BINDING_SECURITY_READBACK_REQUIRED");
+    return { app_id: state.app_id, app_name: state.app_name, revision: state.revision,
+      security_triggers: [...new Set(state.security_triggers)].sort() };
+  };
+  const before = await observe();
+  const core = contract.profiles.LEAN_MEMORY_CORE.artifacts.map(({ path }) => path);
+  const gates = contract.profiles.LEAN_CORE_WITH_BUILD_GATES.additional_artifacts.map(({ path }) => path);
+  // Read every known governance target even for the smaller profile. Unknown
+  // or unreadable is not absent; the host must return null for proven absence.
+  const allTargets = [...core, ...gates, contract.conditional_artifact.path];
+  for (const target of allTargets) {
+    const bytes = await provider.read(target);
+    if (bytes === undefined) fail("BASE44_INITIAL_BINDING_ARTIFACT_READBACK_REQUIRED");
+    if (bytes !== null) fail("BASE44_INITIAL_BINDING_EXISTING_ARTIFACT_REQUIRES_RECONCILIATION");
+  }
+  if (publicBaselineHash(before) !== publicBaselineHash(await observe())) fail("BASE44_INITIAL_BINDING_PROVIDER_STATE_CHANGED");
+  // Preserve each accepted fact verbatim with its field locator. Bounded chunks
+  // satisfy the existing plan schema without silently summarising or truncating.
+  const entries = (label, value) => {
+    const chunks = [];
+    let chunk = "";
+    for (const character of value) {
+      if (chunk.length + character.length > 400) { chunks.push(chunk); chunk = ""; }
+      chunk += character;
+    }
+    chunks.push(chunk);
+    return chunks.map((text, index) => `${label}${chunks.length > 1 ? ` (part ${index + 1}/${chunks.length})` : ""}: ${text}`);
+  };
+  const listEntries = (label, values) => values.flatMap((value, index) => entries(`${label}[${index}]`, value));
+  const inScope = [
+    ...listEntries("users", accepted.users), ...listEntries("workflows", accepted.workflows),
+    ...listEntries("acceptance_criteria", accepted.acceptance_criteria),
+    ...entries("maturity", accepted.maturity), ...entries("development_host", accepted.development_host),
+    ...["platform", "devices", "os_versions", "browser_versions", "offline", "background", "unresolved_constraints"].flatMap((key) => {
+      const value = accepted.execution[key];
+      return Array.isArray(value)
+      ? value.length ? listEntries(`execution.${key}`, value) : entries(`execution.${key}`, "[]")
+      : entries(`execution.${key}`, value);
+    }),
+  ];
+  const outOfScope = listEntries("exclusions", accepted.exclusions);
+  const current = entries("active_intention", accepted.active_intention);
+  if ([inScope, outOfScope, current].some((values) => values.length > 32)) fail("BASE44_INITIAL_BINDING_BASELINE_REPRESENTATION_LIMIT");
+  const targets = [...core, ...(profileId === "LEAN_CORE_WITH_BUILD_GATES" ? gates : []),
+    ...(before.security_triggers.length ? [contract.conditional_artifact.path] : [])];
+  const request = {
+    project_id: projectId, project_ref: appRef, project_binding_id: bindingId,
+    resource_uri: `cloudbos://projects/${projectId}`,
+    authority: { source: discoveryInput.source_authority, deployment: discoveryInput.deployment_authority },
+    adapter_context: { app_id: before.app_id, expected_app_revision: before.revision },
+    discovery_input: discoveryInput, requested_operation: "ACTIVATE",
+    expected_prior_sha256: Object.fromEntries(targets.map((target) => [target, null])),
+    base44_profile: {
+      profile_id: profileId,
+      project_spec: { title: before.app_name, purpose: accepted.purpose, in_scope: inScope, out_of_scope: outOfScope },
+      build_intentions: { active_id: `onboard-${publicBaselineHash({ app_ref: appRef, intention: accepted.active_intention }).slice(0, 24)}`,
+        current, excluded: outOfScope },
+      maturation_stage: /^[A-Z][A-Z0-9_]{0,63}$/.test(accepted.maturity) ? accepted.maturity : "UNKNOWN",
+      security_triggers: before.security_triggers,
+    },
+  };
+  return {
+    status: "BASE44_INITIAL_BINDING_REQUEST_PREPARED", request,
+    request_sha256: publicBaselineHash(request), baseline_sha256: baseline.current_baseline_sha256,
+    evidence_status: "HOST_OBSERVED_NOT_AUTHENTICATED", server_plan_issued: false,
+    app_files_written: false, grants_mutation_authority: false,
+  };
+}
+
+// Native Node adapter for Base44's existing app checkout. Exact identity and
+// security findings come from the host's app-bound discovery/source review;
+// this adapter obtains file absence and a fresh clean Git revision itself.
+export async function prepareBase44InitialBindingRequestFromRoot({ app_root, app_metadata, ...input } = {}) {
+  if (typeof app_root !== "string" || !path.isAbsolute(app_root)) fail("BASE44_INITIAL_BINDING_EXACT_APP_ROOT_REQUIRED");
+  let root;
+  const git = (...args) => {
+    try {
+      return execFileSync("git", ["-C", root, ...args], { encoding: "utf8", maxBuffer: 65536, stdio: ["ignore", "pipe", "pipe"] }).trim();
+    } catch { fail("BASE44_INITIAL_BINDING_NATIVE_READBACK_REQUIRED"); }
+  };
+  try {
+    root = fs.realpathSync(app_root);
+    if (fs.realpathSync(git("rev-parse", "--show-toplevel")) !== root) fail("BASE44_INITIAL_BINDING_EXACT_APP_ROOT_REQUIRED");
+  } catch { fail("BASE44_INITIAL_BINDING_EXACT_APP_ROOT_REQUIRED"); }
+  return prepareBase44InitialBindingRequest(input, {
+    readState: async () => ({ ...app_metadata, revision: git("rev-parse", "HEAD"), clean: git("status", "--porcelain", "--untracked-files=all") === "" }),
+    read: async (target) => {
+      try {
+        // A missing path is different from an unreadable file or a symlink to
+        // another authority. This adapter never creates directories or files.
+        let current = root;
+        for (const part of target.split("/")) {
+          current = path.join(current, part);
+          if (fs.lstatSync(current).isSymbolicLink()) fail("BASE44_INITIAL_BINDING_ARTIFACT_READBACK_REQUIRED");
+        }
+        return fs.readFileSync(current);
+      } catch (error) {
+        if (error.code === "ENOENT") return null;
+        throw error;
+      }
+    },
+  });
 }
 
 // Presentation only: neither a server plan nor permission to change settings.
@@ -142,8 +288,13 @@ function selectBase44GovernedAppOnboardingAction(input = {}) {
       can_continue_governed_mutation: false,
     };
   }
-  if (input.project_governance_state === "UNBOUND" || input.project_governance_state === "DISCOVERY_ONLY" || input.project_governance_state === "DETACHED_OR_REMOVED") {
-    return baselineAction("APP_GOVERNANCE_PLAN", "bos_project_governance_plan", { reason: "Render the exact eight-artifact deterministic-governor plan for owner review.", profileId: contract.default_app_profile });
+  if (input.project_governance_state === "UNBOUND" || input.project_governance_state === "DISCOVERY_ONLY") {
+    return { ...baselineAction("APP_GOVERNANCE_PLAN", "bos_project_governance_plan", { reason: "Prepare the correctly nested request from the accepted baseline and fresh native app readback, then retrieve the exact server plan for owner review.", profileId: contract.default_app_profile }),
+      request_preparation: contract.initial_binding_request,
+    };
+  }
+  if (input.project_governance_state === "DETACHED_OR_REMOVED") {
+    return baselineAction("APP_GOVERNANCE_PLAN", "bos_project_governance_plan", { reason: "Reconcile retained binding and artifact evidence through the existing lifecycle before proposing a fresh plan; do not treat removal or detachment as a new empty app.", profileId: contract.default_app_profile });
   }
   if (input.project_governance_state === "GOVERNANCE_PLAN_READY") {
     return baselineAction("APP_GOVERNANCE_ACTIVATE_AND_READBACK", "bos_project_governance_activate", { mutation: true, reason: "Activate only the current approved app-bound plan and verify exact provider readback.", profileId: contract.default_app_profile });

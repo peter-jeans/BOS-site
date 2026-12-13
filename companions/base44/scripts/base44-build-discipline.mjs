@@ -111,7 +111,7 @@ export function evaluateResponseContinuity(input = {}) {
 
 // Public host workflow, not a private reasoning engine or editor interceptor.
 // The host owns provenance/authentication. Caller-supplied flags are not proof.
-export const PUBLIC_BUILD_DISCIPLINE_V1 = `
+export const PRE_SMALL_FIX_DISCIPLINE = `
 ## Proportionate build guidance — PUBLIC_BUILD_DISCIPLINE_V1
 
 BOS helps the builder complete the user's authorized work. Ordinary capabilities provide guidance; applicable spines and named safety/authority rules constrain their defined operations. A hard stop must name the rule, the affected action and a supported resolution. Do not turn missing optional tooling, design paperwork, telemetry or independent verification into a blanket ban on building.
@@ -134,6 +134,9 @@ Separate BUILDER_CLAIM, source readback, behavior tests and INDEPENDENT_VALIDATO
 
 Record actual capability outcomes through the selected route; missing acknowledgement stays NOT_RECORDED and is retried without stopping unrelated development. Keep guidance delivery, action authorization, verification and recording status separate. Give up to three useful next actions. Do not rewrite checksum-owned governance outside its update lifecycle. These instructions guide host behavior, not native editor interception; no universal enforcement is claimed.
 `;
+
+// Existing approved bytes remain recognisable for exact updates and clones.
+export const PUBLIC_BUILD_DISCIPLINE_V1 = PRE_SMALL_FIX_DISCIPLINE + "\nFor an existing app, DIRECT_SMALL_FIX may restore existing behavior before full startup readiness only when a current scan and source revision identify one selected finding, LOW risk, one known surface and SOURCE_EDIT-only effects, with the owner's existing Yes bound to that exact repair. First recover only source-verifiable setup facts through the existing bounded rebind/recovery route; preserve recorded decisions and custom files. A missing full starting-spec or delivery record alone does not require another approval. Preserve independent identity, current binding, writer/host authority, native permissions, conflict, backup and verification checks, plus all applicable sensitive-change and release gates. This action-scoped repair never establishes STARTUP_ENFORCEMENT_READY, specification acceptance, delivery approval, a new feature/build program or app/release readiness. Unknown or broader effects return that action to normal preflight. Finish with exact saved-artifact readback, affected positive/negative checks and a receipt.\n";
 
 const hash = value => createHash('sha256').update(value).digest('hex');
 const canonical = value => JSON.stringify(value, (_, v) => v && !Array.isArray(v) && typeof v === 'object'

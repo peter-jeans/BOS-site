@@ -1,6 +1,6 @@
 {
   "schema": "BOS_CLOUDBOS_PUBLIC_BASE44_GOVERNED_APP_ONBOARDING_V1",
-  "version": "1.9.1",
+  "version": "1.10.0",
   "status": "PUBLIC_SAFE_DETERMINISTIC_PLANNER_LOCAL_VERIFIED_LIVE_BASE44_MUTATION_PENDING",
   "purpose": "Turn one Base44 account MCP connection and one workspace skill installation into a repeatable, separately authorised governance activation for each selected app.",
   "installation_cardinality": {
@@ -201,7 +201,7 @@
       "/onboard",
       "/onboard auto"
     ],
-    "explicit_skill_prompt": "Use the cloudbos-governed-build skill. /bind.",
+    "explicit_skill_prompt": "Use the cloudbos-governed-build skill. Enable BOS for this app.",
     "new_command_or_installer": false,
     "customer_execution": "BASE44_BROWSER_ONLY",
     "independent_observer_role": "READ_ONLY_EVIDENCE_ONLY",
@@ -237,7 +237,8 @@
       "command": "/bind",
       "plain_language_aliases": [
         "bind this app",
-        "connect BOS to this app"
+        "connect BOS to this app",
+        "enable BOS for this app"
       ],
       "app_stages": [
         "NEW",
@@ -280,5 +281,32 @@
     "additional_dependencies": [
       "scripts/approval-lifecycle.mjs"
     ]
+  },
+  "initial_binding_request": {
+    "runtime": "scripts/base44-governed-app-onboarding.mjs",
+    "export": "prepareBase44InitialBindingRequestFromRoot",
+    "provider_export": "prepareBase44InitialBindingRequest",
+    "scope": "READ_ONLY_REQUEST_ASSEMBLY_NOT_AUTHENTICATION_OR_SERVER_PLAN",
+    "applicable_states": [
+      "UNBOUND",
+      "DISCOVERY_ONLY"
+    ],
+    "connection_route": "PUBLIC_ONLY_PRESERVE_PRIVATE_DIRECT_AND_LOCAL_BINDINGS",
+    "execution_location": "VERIFIED_COMPANIONS_IN_TEMPORARY_DIRECTORY_OUTSIDE_APP_SOURCE",
+    "input": {
+      "app_root": "Exact native app checkout root, not its parent",
+      "app_metadata": "Current authenticated app_id/app_name and source-observed security_triggers array",
+      "project_id_and_project_binding_id": "Reuse current authenticated discovery/connection identity; not an active-governance prerequisite",
+      "discovery_input": "Exact current Base44 discovery inputs",
+      "baseline_evidence": "Unchanged exact app-bound accepted baseline, hash and current provider revision"
+    },
+    "output": "Use only returned request as arguments to normal authenticated bos_project_governance_plan; select supported response transport separately",
+    "owner_technical_input_required": false,
+    "requires_seed_or_existing_governance_files": false,
+    "preserves_all_accepted_baseline_fields": true,
+    "representation_limit": "Stop the affected planning stage rather than truncate or ask the owner to repair payload JSON",
+    "retry": "Reuse unchanged accepted baseline and identities, reread app state, correct only verified transport errors; existing issued plans use existing plan-store recovery",
+    "approval": "Prepared request/hash is not an issued plan or owner approval; retrieve and verify original server plan before review",
+    "native_acceptance": "PENDING_REAL_BASE44_AND_IPHONE_READBACK"
   }
 }
