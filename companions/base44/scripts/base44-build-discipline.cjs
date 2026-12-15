@@ -255,7 +255,7 @@ const RESPONSE_CONTINUITY_PROFILE = {
     "verification": "Interleave two chats, resume each, invalidate one request, cross-swap evidence and test missing identity. Installed instructions and helper results remain separate from fresh native host behaviour."
   },
   "correction_scope": "Shared default for all BOS-governed chats, including existing, new and resumed chats; no per-chat opt-in. Effective on each host after its runtime or instruction projection is updated and verified. This does not claim native enforcement on unsupported hosts.",
-  "correction_instruction": "For response metadata corrections, emit only the corrected header/speaker envelope, a brief explanation and required actual model/reasoning and next-task footer, plus any missing owner-decision notice without implying approval. Do not repeat the preceding answer body, receipts or implementation actions. Keep existing validation and correction limits; preserve machine-readable output."
+  "correction_instruction": "Report response metadata gaps as an advisory for the next substantive response. Preserve the user's task and answer it using available evidence. Metadata gaps alone must not request a blocking Stop retry or a metadata-only replacement answer. If the preceding response only promised investigation, the task remains pending. Do not repeat the preceding answer body, receipts or implementation actions. Include any missing owner-decision notice without implying approval. Keep applicable action gates, validation and machine-readable output intact."
 };
 const { buildBase44ResponseReadback } = (() => {
 const { assessProvisionalMaturation, roleGuidanceForPosition, CONTINUITY_GUIDANCE } = (() => {

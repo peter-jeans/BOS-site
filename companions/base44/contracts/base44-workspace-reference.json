@@ -1,6 +1,6 @@
 {
   "schema": "BOS_CLOUDBOS_PUBLIC_BASE44_WORKSPACE_REFERENCE_V1",
-  "version": "1.43.45",
+  "version": "1.43.46",
   "authority": "PUBLIC_GUIDANCE_ONLY",
   "grants_mutation_authority": false,
   "plan_transport_and_recovery": [
@@ -427,5 +427,6 @@
       "On a verified request error, retain accepted facts and exact identity, reread revision and correct only the named cause. Never ask the owner to debug JSON, install seed files, approve a fabricated plan, change app permissions or rebuild unchanged scope. Uncertain/issued plans resume through existing plan-store recovery; native AI Controls use ai_controls_resume after exact artifact verification."
     ],
     "native_self_service_acceptance": "PENDING_NOT_ESTABLISHED_BY_LOCAL_FIXTURES"
-  }
+  },
+  "response_metadata_corrections": "Answer the user's task using available evidence. Treat response metadata gaps as advice for the next substantive response. A formatting correction must not replace an answer or cancel a pending investigation. Preserve applicable operation permissions and approval gates."
 }
