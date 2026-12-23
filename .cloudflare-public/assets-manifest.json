@@ -30,56 +30,56 @@
       "bytes": 1024
     },
     "assets/bos-spaghetti-animation.html": {
-      "sha256": "c8980faa90c7603f919f285be6d6755a10dff33dd525357f3715f43cc28af5d8",
-      "bytes": 16405
+      "sha256": "62284c5ccd9404c4ed48271a0ba78453c9feee743d66862d7f6985da0e74d0ad",
+      "bytes": 16417
     },
     "assets/brand/apple-touch-icon.png": {
-      "sha256": "4837cc65ab4561c66d2a2ffd1f1071ad511708f75bd5f1f8a935decc7dfe9832",
-      "bytes": 42441
+      "sha256": "046ec372abda4bdbbc792687cda9851e1b375e6da6b21e00e678cb37d8d8d445",
+      "bytes": 1165
     },
     "assets/brand/bos-icon-192.png": {
-      "sha256": "77f2cf444a95f8df56de6fcef3af17bb486186446156b1b2acedf8fc2be33632",
-      "bytes": 47564
+      "sha256": "ed0fff8d6cd1d9d50a1d571a1899ec8c816d6d3347c5dbd09ac6921c8271484f",
+      "bytes": 1255
     },
     "assets/brand/bos-icon-512.png": {
-      "sha256": "9ef679581952d6343737d5ea36ba5dc51a25245209bfc976778f31c087e4ca50",
-      "bytes": 271889
+      "sha256": "3fc88c42a6ce0271277abe4b2ebec236a79d87070ac4db52d0e3fcdf429f9db4",
+      "bytes": 4841
     },
     "assets/brand/bos-icon-64.png": {
-      "sha256": "8191490cc290de96f3b8c2f0cc347e9dbcac2b8bab7c3aaf6d9f8078129f7085",
-      "bytes": 7720
+      "sha256": "2aa128cdd2ec46b48b430e7e9b896e892d9c2389e1b55b47e7a966084072dbf5",
+      "bytes": 246
     },
     "assets/branding.css": {
       "sha256": "3c61f76b3b1b99d57b9543fff70bd13484fb0b96075982288b67f26c466748da",
       "bytes": 455
     },
     "assets/capabilities/check-the-fix.svg": {
-      "sha256": "ed16d18a21879c5ff2fca575e1b1dd0c745abe86f733579730a8702fc75b8120",
-      "bytes": 1472
+      "sha256": "55fb2ff33427d06c599c5c4e4b08375b35b97f0dd93351bf4ef5e479fa15076f",
+      "bytes": 897
     },
     "assets/capabilities/early-warning.svg": {
-      "sha256": "9db42bc0b80cc19102b8832a36e8f4cae6a9fcb5d05aa03f2ff9ee7ace225da6",
-      "bytes": 1639
+      "sha256": "28bd6a43dc2ad171bab3cfdb031c0f5c192478e1ef77bbf608f9014318d27bce",
+      "bytes": 900
     },
     "assets/capabilities/expert-review.svg": {
-      "sha256": "b4cbbab8c1a101a8ff5093e80c4f21f8a0f0fd32f802c96d7316926c6a18e1b5",
-      "bytes": 2008
+      "sha256": "048c7dc7c190ae9e03d4b196c784550aa5b2920f6d55b87ade3728cee530da7b",
+      "bytes": 908
     },
     "assets/capabilities/memory.svg": {
-      "sha256": "97264f82be8e8ef192c85a2b5ac5315f84c4dea3955acf61a2e24d4f367a9eda",
-      "bytes": 1640
+      "sha256": "576579db202b5f5b767692570ec1dbfcd88693d244edeb313b9651e51020bbb6",
+      "bytes": 904
     },
     "assets/capabilities/on-track.svg": {
-      "sha256": "cc78830bc4abb3f240efb1c828c6b609bcbd5895000fc5433063b184b6041541",
-      "bytes": 1723
+      "sha256": "5be323868114c7c00b7f34d8c4ac7184d275d6facc5adcc82aa294803faff896",
+      "bytes": 901
     },
     "assets/capabilities/platform-fit.svg": {
-      "sha256": "da5c4195595bd186a6cca6e744a33154b0a65579026689653c80399707db9d93",
-      "bytes": 1391
+      "sha256": "fba3ec4b0456310e68ba0c50a7feb84dca572cfa3958226d615548f2c9621958",
+      "bytes": 908
     },
     "assets/capabilities/proven-fixes.svg": {
-      "sha256": "92ce25c5921ba4168be8882aa1967745a8e93029b3b527b25a431eeb43b80982",
-      "bytes": 1389
+      "sha256": "7244d5e0ca04e18ed69da4a77c9578fae59c881633fe68bb30113a6adfa660f7",
+      "bytes": 906
     },
     "assets/packages/packages.css": {
       "sha256": "ba3ac80da0a0e3d125936dd56e7ba15111edbd31d1889dd6745442bd8bc68752",
@@ -94,28 +94,28 @@
       "bytes": 437
     },
     "assets/portal-style.css": {
-      "sha256": "10d3ad07d449b3d198843129590b668774bf3390aa02bb81124c753916787eee",
-      "bytes": 3368
+      "sha256": "4b5720f91e3c513f60a5c0fdc96242cfe7b4791587244d9bcd1b00deada29318",
+      "bytes": 4772
     },
     "assets/problems/amnesia.svg": {
-      "sha256": "dec73a518d189bcca5589996fe7c28a6853d6a0aef09d25dda497ca85f72933f",
-      "bytes": 1668
+      "sha256": "b8b577286acb07c289ca13a1b0501dfdb0ded28554c2f9b60450455e7a56df67",
+      "bytes": 912
     },
     "assets/problems/breakage.svg": {
-      "sha256": "91d88db370de74e590b285f321d7a02fc6eb13e4ef2f3056a9289826d9db825a",
-      "bytes": 1863
+      "sha256": "f6f16519444154c42710a12641c3918c5fb7ba92fc9a93655516cbb350658348",
+      "bytes": 896
     },
     "assets/problems/drift.svg": {
-      "sha256": "aee6dd67432fc6e9e39ed0bfb79c584bbc671faa587b233ae3aa9e2f30d8867f",
-      "bytes": 1834
+      "sha256": "88754bfe5e4112503c258feba6ef606991b35f06af176c49d0898f39e8640e49",
+      "bytes": 886
     },
     "assets/problems/hallucination.svg": {
-      "sha256": "21f0fc4b5b894920aa3e0bc27edcb4ad4ba19399e385ad82afa4f2c9a9ec327a",
-      "bytes": 1641
+      "sha256": "c8ba14c1bfdef7f9b25090eb1079b3fead373f4cd0fe7f5775aa4e125c16a70b",
+      "bytes": 898
     },
     "beginner-guide.html": {
-      "bytes": 48848,
-      "sha256": "6173f8664363f6f8bdead7030c27715ebed4e9ac42d75e110e7ed50ab9bdf4c1"
+      "sha256": "e9b69b592e023d86c5b01cd78789d90e738af7fb14293d17eda373ccba8b41e3",
+      "bytes": 49427
     },
     "companions/base44/components/BosBuilderActivation.css": {
       "sha256": "2a57c4a59905f480e7008e0c1c3fd6bf3e9bf6d18693db3b4cfb6a63f81980d4",
@@ -1766,16 +1766,16 @@
       "bytes": 10679
     },
     "favicon.ico": {
-      "sha256": "7edcbcb4732c4ce49c175cc7c1391e5a89399274f643863c1893db7800ba08e0",
-      "bytes": 15086
+      "sha256": "3d928586d1c457b630f40e43cfa0ab8dbf1f891de209d411654785c627e8cfa0",
+      "bytes": 268
     },
     "index.html": {
-      "sha256": "89143df0232b646c7c6de6532d189f5f856337e9ef42d9d6d957af8487fe1729",
-      "bytes": 19067
+      "sha256": "4100293a2597ad321da0abe4418ee506941df1b9f3645b2b80eb5395b69d097c",
+      "bytes": 19646
     },
     "install-packages.html": {
-      "sha256": "a289378146604f3d8e6d8c1ab035305e800322b19411d530434d9d3e5c82aead",
-      "bytes": 40140
+      "sha256": "5b04a08be6d5f4861121a9c33d742f32f1d7aaa802454a5ae3d607906f403513",
+      "bytes": 40719
     },
     "policies/acceptable-use.html": {
       "sha256": "62ccf8a91246268ec8d4f043868912ac728d8570066c7c98915e0c4c8e29facf",
@@ -1818,20 +1818,20 @@
       "bytes": 23
     },
     "setup.html": {
-      "sha256": "1d1d910c0b888ba22491b2adc3973fc31f22a9e2179a5f9d316780fc63aac692",
-      "bytes": 59722
+      "sha256": "af3b2058dc85390e7e84528d0bb389ce1d13d7a1c143c213c9eaf6d6cd565487",
+      "bytes": 60301
     },
     "site.webmanifest": {
       "sha256": "40bbca4da2b883df7ec6c08804e0a78a1cbcb18cef07c1a73d9eee4523606c53",
       "bytes": 445
     },
     "support.html": {
-      "sha256": "99a4e58e5d1dd396ce77c47acd7ad4f668ddedef2a3b7aff0224f59ab13b1cf1",
-      "bytes": 12024
+      "sha256": "214370f7f9a9356ec0ac29cade9bd6e92707e3c4222bcd7cceacea6ffc015db1",
+      "bytes": 12603
     },
     "using-bos.html": {
-      "sha256": "8d6f458a03ba953d5b34fda455376ef076f7f46072e68bf40e8c0d491d40df0e",
-      "bytes": 31572
+      "sha256": "91f60682c3f28e84983bc8017333daa2df19454fecd0b8de6cfb8b72bc08db79",
+      "bytes": 32151
     },
     "companions/base44/versions/1.43.34/manifest.json": {
       "sha256": "1be999bcd30ffffa62f7a26803b3688431860736da87ea7e13811094367489af",
@@ -2098,12 +2098,16 @@
       "bytes": 865
     },
     "assets/clarity.css": {
-      "bytes": 9027,
-      "sha256": "72a647d4c9f7b1c56996b8dd9ac75ae5c67ee6336485cb529a58780294973129"
+      "sha256": "a6d71094f160614c7bc7c175faa2ebc5c842d4d605c5734369a77696e8c51bf3",
+      "bytes": 10431
     },
     "data/capability-guide.json": {
       "sha256": "2d726a5e361f767b906a7848b26e2ca5d1e6f3b8038209fc0080db48299ec66f",
       "bytes": 13914
+    },
+    "master-bos.html": {
+      "sha256": "09e720e790d59b7a4a7cd52882b9655b721c46098561dd81f68fe132a10fe9fc",
+      "bytes": 2368
     }
   }
 }

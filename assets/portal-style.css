@@ -43,3 +43,26 @@ h1 { font-size: clamp(58px,7.8vw,94px); line-height: .98; }
   .overview h2 { font-size: 44px; }
   .nav-actions { gap: 12px; }
 }
+
+/* Shared Cloud BOS palette for the public site and My BOS journey. */
+:root {
+  --paper:#f5f8ff; --ink:#101d34; --muted:#475569; --card:#fff;
+  --line:#cbd8ee; --accent:#214cc5; --green:#214cc5; --green-dark:#142e64;
+  --green-soft:#e1ebff; --amber:#794900; --amber-soft:#fff2d6;
+  --red:#a22132; --shadow:0 12px 30px rgba(20,46,100,.08);
+}
+body { background:#f5f8ff; background-image:none; font-family:system-ui,sans-serif; }
+header { background:#fff; border-bottom:1px solid #cbd8ee; }
+h1,h2,h3,.lede,.overview > p:not(.beta-note),.brand-name,.brand .brand-expansion,.ai-issues strong,.benefit-title,.portal-cta,.section-kicker {
+  font-family:system-ui,sans-serif; text-transform:none;
+}
+h1,h2,h3,.brand-name,.ai-issues strong,.benefit-title { font-weight:750; letter-spacing:-.025em; }
+.button.primary,.portal-cta { background:#214cc5; color:white; border-color:#214cc5; box-shadow:none; }
+.button.primary:hover,.portal-cta:hover { background:#142e64; }
+.hero-animation-wrap,.overview,.benefit { border-color:#cbd8ee; box-shadow:var(--shadow); }
+.hero-animation-wrap,.problems-section { background:#eef3ff; }
+.clarity-card,.clarity-journey>li,.clarity-expect,.clarity-message,.setup-journey li {
+  border-color:#cbd8ee; background:#fff; color:#101d34;
+}
+.clarity-arrow { color:#214cc5; }
+a:focus-visible,button:focus-visible,summary:focus-visible { outline:3px solid #087a67; outline-offset:4px; }

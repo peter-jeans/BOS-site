@@ -7,7 +7,7 @@
   <meta name="description" content="Understand BOS chat messages, ask for useful help, and choose a development workflow. A simple interactive guide.">
   <link rel="icon" href="favicon.ico">
   <style>
-    :root{--ink:#13201c;--muted:#5a6862;--paper:#f7f8f4;--card:#fff;--line:#d7dfda;--green:#116b56;--soft:#e6f1ec;--amber:#875d1a;color-scheme:light}
+    :root{--ink:#13201c;--muted:#5a6862;--paper:#f7f8f4;--card:#fff;--line:#d7dfda;--green:#116b56;--soft:#e6f1ec;--amber:#214cc5;color-scheme:light}
     *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
     a{color:var(--green);text-underline-offset:3px}button,input,select{font:inherit}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:4px;border-radius:4px}
     .wrap{width:min(1040px,calc(100% - 36px));margin:auto}header{border-bottom:1px solid var(--line);background:var(--paper)}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:850;text-decoration:none;color:var(--ink)}nav{display:flex;gap:20px;flex-wrap:wrap}nav a{font-size:14px;font-weight:700}
@@ -18,10 +18,18 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 <link rel="stylesheet" href="assets/clarity.css">
+<style>
+:root{--paper:#f5f8ff;--ink:#101d34;--muted:#475569;--card:#ffffff;--line:#cbd8ee;--accent:#214cc5}
+body{background:#f5f8ff;color:#101d34;font-family:system-ui,sans-serif}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #087a67;outline-offset:4px}
+.hero-animation{background:#e1ebff}.visual-card,.benefit,.setup-graphic li,.cards li{background:#fff;border-color:#cbd8ee}
+.visual-card img,.capability-art{background:#e1ebff}
+.panel{background:#fff}.button:hover{background:#142e64;color:#fff}
+</style>
 </head>
 <body><a class="clarity-skip" href="#main">Skip to content</a>
 <a href="#main" class="wrap" style="display:block;padding-top:8px">Skip to content</a>
-<header><div class="wrap nav"><a class="brand" href="index.html">Cloud BOS</a><nav class="nav-actions clarity-nav" aria-label="Main navigation"><a href="index.html#how-bos-works">How it works</a><a href="install-packages.html">Capabilities</a><a href="setup.html">Get started</a><a href="support.html">Help</a><a href="https://my.cloudbos.dev/account">My BOS</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="index.html">Cloud BOS</a><nav class="nav-actions clarity-nav" aria-label="Main navigation"><a href="/master-bos.html">Master BOS</a><a href="index.html#how-bos-works">How it works</a><a href="install-packages.html">Capabilities</a><a href="setup.html">Get started</a><a href="support.html">Help</a><a href="https://my.cloudbos.dev/account">My BOS</a></nav></div></header>
 <main id="main" class="wrap">
   <div class="hero"><span class="eyebrow">A beginner’s guide</span><h1>Use BOS in your<br>coding chat.</h1><p class="lede">Ask for help in the chat where you build your app. Start with one small task and review the result before moving on.</p><details class="clarity-reference"><summary>More detail: automatic help</summary><p >Ask for help in ordinary language. BOS brings project context and guidance into your coding conversation; your coding tool carries out the work. In Codex and Claude Code projects whose BOS setup has already been checked, request BOS explicitly for the current task. Automatic help and saved On/Off choices across sessions are still being implemented and tested as of 20 October 2026, including how those choices control activity recording. One-off help does not turn on continuous assistance.</p></details><div class="jump"><a href="#project-folders">Choose your folder</a><a href="#first-task">Your first task</a><a href="#ask">What to ask</a><a href="#chat">Detailed status</a><a href="#workflows">Choose a workflow</a><a href="#tools">Companion tools</a></div></div>
 
