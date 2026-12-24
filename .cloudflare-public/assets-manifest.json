@@ -114,8 +114,8 @@
       "bytes": 898
     },
     "beginner-guide.html": {
-      "sha256": "e9b69b592e023d86c5b01cd78789d90e738af7fb14293d17eda373ccba8b41e3",
-      "bytes": 49427
+      "sha256": "9c348a513fe7bb7df95d8e43ad3f79dc17ed17b50f81d621032a1fd35f68653b",
+      "bytes": 49509
     },
     "companions/base44/components/BosBuilderActivation.css": {
       "sha256": "2a57c4a59905f480e7008e0c1c3fd6bf3e9bf6d18693db3b4cfb6a63f81980d4",
@@ -1770,12 +1770,12 @@
       "bytes": 268
     },
     "index.html": {
-      "sha256": "4100293a2597ad321da0abe4418ee506941df1b9f3645b2b80eb5395b69d097c",
-      "bytes": 19646
+      "sha256": "39b308da6bebf20d1d2694ab8953070076296d8d6c0a9d6ba107ec46ee40c93b",
+      "bytes": 19655
     },
     "install-packages.html": {
-      "sha256": "5b04a08be6d5f4861121a9c33d742f32f1d7aaa802454a5ae3d607906f403513",
-      "bytes": 40719
+      "sha256": "a7eb92b4fb587265a3d6c6a5fd19c29f941f0e6cdbad1133f6e9bc7ab676348f",
+      "bytes": 40758
     },
     "policies/acceptable-use.html": {
       "sha256": "62ccf8a91246268ec8d4f043868912ac728d8570066c7c98915e0c4c8e29facf",
@@ -1818,20 +1818,20 @@
       "bytes": 23
     },
     "setup.html": {
-      "sha256": "af3b2058dc85390e7e84528d0bb389ce1d13d7a1c143c213c9eaf6d6cd565487",
-      "bytes": 60301
+      "sha256": "b602b2f75d40ce986d9c507ea210a44b9a4e953308927b997888d8aeea6d718e",
+      "bytes": 60343
     },
     "site.webmanifest": {
       "sha256": "40bbca4da2b883df7ec6c08804e0a78a1cbcb18cef07c1a73d9eee4523606c53",
       "bytes": 445
     },
     "support.html": {
-      "sha256": "214370f7f9a9356ec0ac29cade9bd6e92707e3c4222bcd7cceacea6ffc015db1",
-      "bytes": 12603
+      "sha256": "f3c6f4bfa7bd723002bf89c0a60ae40a95da22e7a2f2838b5b4eb8d0960aebd6",
+      "bytes": 12811
     },
     "using-bos.html": {
-      "sha256": "91f60682c3f28e84983bc8017333daa2df19454fecd0b8de6cfb8b72bc08db79",
-      "bytes": 32151
+      "sha256": "fd2a0224b9218e24dedb22f8225c73085f3beb5e22614b2d9d127720ddb57e76",
+      "bytes": 32192
     },
     "companions/base44/versions/1.43.34/manifest.json": {
       "sha256": "1be999bcd30ffffa62f7a26803b3688431860736da87ea7e13811094367489af",

@@ -318,8 +318,8 @@
       "bytes": 85
     },
     "setup.html": {
-      "sha256": "2d00de8d9b09f642b5839379d236472d1ff289e06d58f46d9160b6bd9f11ee4d",
-      "bytes": 62358
+      "sha256": "5702cfc7158f70faf15afc51ec3e9a92afc64afc8d999582b6211115d54c01b3",
+      "bytes": 62400
     },
     "companions/base44/scripts/base44-governed-app-onboarding.mjs": {
       "sha256": "e3353d2a7886aa52babe7b3806f13a9aa8d66b619099b7001199745b450890cb",
