@@ -673,31 +673,5 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #08
   ]
 }
 </script>
-  <script>
-    (() => {
-      const payload = JSON.parse(document.getElementById("base44-skill").textContent);
-      const copyValue = {
-        name: payload.name,
-        description: payload.description,
-        instructions: payload.instructions.map((item, index) => (index + 1) + ". " + item).join("\n"),
-        prompt: document.getElementById("verify-prompt").textContent.trim()
-      };
-
-      document.querySelectorAll("[data-copy], [data-copy-target]").forEach((button) => {
-        button.addEventListener("click", async () => {
-          const state = button.parentElement.querySelector(".copy-state");
-          try {
-            const value = button.dataset.copyTarget
-              ? document.getElementById(button.dataset.copyTarget).textContent.trim()
-              : copyValue[button.dataset.copy];
-            await navigator.clipboard.writeText(value);
-            state.textContent = "Copied";
-          } catch {
-            state.textContent = "Select the text above and copy it manually.";
-          }
-        });
-      });
-    })();
-  </script>
 </body>
 </html>
